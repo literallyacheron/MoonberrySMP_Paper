@@ -1,15 +1,8 @@
 package online.moonberry;
 
-import io.papermc.paper.event.player.AsyncChatEvent;
-import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
-import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.java.JavaPlugin;
-
-import java.util.concurrent.ThreadLocalRandom;
-import java.util.concurrent.atomic.AtomicReference;
 
 public final class plugin extends JavaPlugin implements Listener {
 
@@ -20,10 +13,17 @@ public final class plugin extends JavaPlugin implements Listener {
         getServer().getScheduler().runTaskTimer(this, () -> {
             if (!Bukkit.getOnlinePlayers().isEmpty()) games.start();
         }, 72_000L, 72_000L);
+        ClaimVoucher voucher = new ClaimVoucher(this);
+        getServer().getPluginManager().registerEvents(voucher, this);
+        getCommand("claimvoucher").setExecutor(voucher);
+        getServer().getPluginManager().registerEvents(new GuideBook(), this);
+        HourlyGift gift = new HourlyGift(this);
+        getCommand("claimgift").setExecutor(gift);
+        getCommand("testgift").setExecutor(gift);
     }
 
     @Override
     public void onDisable() {
-        // Plugin shutdown logic
+
     }
 }

@@ -4,3 +4,18 @@ version: '${version}'
 main: online.moonberry.plugin
 api-version: '26.4.1'
 load: POSTWORLD
+depend: [PlaceholderAPI]
+
+commands:
+  claimvoucher:
+    permission: claimvoucher.give
+    usage: /claimvoucher <amount> [player]
+  chatgames:
+    permission: moonberry.admin
+    usage: /chatgames
+  claimgift:
+    testgift:
+      permission: moonberry.testgift
+permissions:
+  moonberry.testgift:
+    default: op
