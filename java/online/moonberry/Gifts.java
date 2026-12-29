@@ -10,7 +10,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.concurrent.ThreadLocalRandom;
 
-class HourlyGift implements CommandExecutor {
+class Gifts implements CommandExecutor {
     private static final long HOUR = 3_600_000L, EXPIRY = 300_000L;
 
     private enum Reward {
@@ -41,7 +41,7 @@ class HourlyGift implements CommandExecutor {
     private final JavaPlugin plugin;
     private final NamespacedKey timer, pity, pending, expires;
 
-    HourlyGift(JavaPlugin plugin) {
+    Gifts(JavaPlugin plugin) {
         this.plugin = plugin;
         timer = new NamespacedKey(plugin, "gift_timer");
         pity = new NamespacedKey(plugin, "gift_pity");
