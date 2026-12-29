@@ -1,0 +1,6 @@
+name: MoonberrySMP
+version: '${version}'
+
+main: online.moonberry.plugin
+api-version: '26.4.1'
+load: POSTWORLD
